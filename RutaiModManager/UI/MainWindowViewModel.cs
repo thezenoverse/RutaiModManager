@@ -21,6 +21,9 @@ namespace RutaiModManager.UI
     {
         public CPKREDIRConfig CPKREDIR { get; set; }
         public ModsDB ModsDB { get; set; }
+        // Dummy GameInstall for adding games
+        public static GameInstall GameInstallAddGame { get; set; } = new GameInstall(RutaiModManager.Games.AddGame, null, null, GameLauncher.None);
+
         public ObservableCollection<GameInstall> Games { get; set; } = new ObservableCollection<GameInstall>();
         public ObservableCollection<ModInfo> Mods { get; set; } = new ObservableCollection<ModInfo>();
         public ObservableCollection<ModInfo> ModsSearch { get; set; } = new ObservableCollection<ModInfo>();

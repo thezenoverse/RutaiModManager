@@ -18,6 +18,12 @@ namespace RutaiModManager
         public const string EmbeddedCPKREDIRVersion = "0.5.0.8";
 
         public static Game Unknown = new Game();
+
+        // For GUI use (a property, so it isn't listed as a supported game)
+        public static Game AddGame { get; set; } = new Game()
+        {
+            GameName = "AddGame",
+        };
         
         public static Game SonicAllStarsRacingTransformed = new Game()
         {
@@ -104,6 +110,7 @@ namespace RutaiModManager
 
         public string GameName => GetGameTitle();
         public Uri GameImage { get { return HedgeApp.GetResourceUri($"Resources/Graphics/Games/{Game?.GameName}.png"); } }
+        public bool IsAddGame => Game == Games.AddGame;
 
         public GameInstall(Game game, string directory, string executablePath, GameLauncher launcher, bool custom = false)
         {
